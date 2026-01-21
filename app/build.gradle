@@ -1,0 +1,85 @@
+// Module build file for the demo app.
+//
+// Tech stack:
+// - Kotlin + Jetpack Compose
+// - Coroutines + Flow
+// - Room (local database)
+// - Clean-ish package separation (data/domain/presentation)
+plugins {
+     id 'com.android.application'
+     id 'org.jetbrains.kotlin.plugin.compose' version '2.2.10'
+     id 'com.android.legacy-kapt' version '9.0.0'
+}
+
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+
+tasks.withType(KotlinCompile).configureEach {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
+    }
+}
+
+android {
+    compileSdk = 35
+
+    namespace = "com.abzarandisheh.app"
+
+    defaultConfig {
+        applicationId = "com.abzarandisheh.app"
+        minSdk = 23
+        targetSdk = 35
+        versionCode = 1
+        versionName = "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles(getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro')
+        }
+    }
+
+    buildFeatures {
+        compose = true
+    }
+    composeOptions {
+        kotlinCompilerExtensionVersion = '2.2.10'
+    }
+
+  compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation platform('androidx.compose:compose-bom:2025.12.00')
+
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.compose.foundation:foundation'
+
+    // Jetpack Compose UI
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material3:material3-window-size-class'
+    implementation 'androidx.compose.material:material-icons-extended'
+
+    // Compose integration libraries
+    implementation 'androidx.navigation:navigation-compose:2.9.5'
+    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.10.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0'
+
+    // Coroutines for asynchronous programming
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+
+    // Room for local persistence
+    implementation 'androidx.room:room-runtime:2.8.4'
+    implementation 'androidx.room:room-ktx:2.8.4'
+    kapt 'androidx.room:room-compiler:2.8.4'
+}

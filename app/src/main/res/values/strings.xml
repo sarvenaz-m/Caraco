@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Caraco</string>
+    <string name="price_analytics">Price Analytics</string>
+    <string name="car_part_catalog">Car Part Catalog</string>
+</resources>

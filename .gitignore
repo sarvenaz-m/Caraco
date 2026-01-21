@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+
+# Gradle
+.gradle/
+**/.gradle/
+
+# Android local config
+local.properties
+
+# IDE
+.idea/
+*.iml
+
+# Build outputs
+build/
+app/build/
+
+# Kotlin
+.kotlin/
+*.log
+
+# Heap dumps
+*.hprof
+
+# APK / AAB
+*.apk
+*.aab
