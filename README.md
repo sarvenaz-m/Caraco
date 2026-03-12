@@ -1,6 +1,9 @@
 # Car Part Catalog (Caraco)
 
-Kotlin + Jetpack Compose in a local Room database.
+Kotlin + Jetpack Compose + local Room database.
+
+**Note:**  
+This repository contains the **initial version** of the Caraco application before migrating to a **modular Clean Architecture**.
 
 # Stack
 
